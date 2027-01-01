@@ -1,4 +1,4 @@
-const CACHE_NAME = 'monitoring-ayam-petelur-shell-v1';
+const CACHE_NAME = 'monitoring-ayam-petelur-shell-v2';
 const APP_SHELL = [
   './',
   './index.html',
