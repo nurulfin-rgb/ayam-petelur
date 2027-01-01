@@ -30,12 +30,12 @@
 <div class="footer">MONITORING AYAM PETELUR · Data tersimpan di Supabase. Pastikan koneksi internet aktif saat menyimpan.</div>
 </section></main>
 <script>
-const SUPABASE_URL='https://kcwolqmovhmfpbxbxbe.supabase.co';
+const SUPABASE_URL='https://kcwolqmovhmfpbxbxxbe.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_QTAQ5b6gZU9Fu-v0XiwNAA_Zu4NuPY0';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);let hens=[], records=[], filter='all';
 function setConnection(state,text){const el=$('connectionStatus');if(!el)return;el.classList.remove('ok','bad');if(state==='ok')el.classList.add('ok');if(state==='bad')el.classList.add('bad');$('connectionText').textContent=text}
-async function checkConnection(){setConnection('checking','Memeriksa koneksi...');try{const {error}=await sb.from('data_ayam').select('id').limit(1);if(error)throw error;setConnection('ok','Terhubung ke Supabase');return true}catch(e){setConnection('bad','Tidak terhubung ke Supabase');return false}}
+async function checkConnection(){setConnection('checking','Memeriksa koneksi...');try{const {data,error}=await sb.from('data_ayam').select('id').limit(1);if(error)throw error;setConnection('ok','Terhubung ke Supabase');return true}catch(e){const detail=e?.message||e?.details||e?.hint||String(e);setConnection('bad','Koneksi Supabase gagal');message('Koneksi Supabase gagal: '+detail,'error');return false}}
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const monthNow=()=>today().slice(0,7);const nextMonth=m=>{let y=Number(m.slice(0,4)),mo=Number(m.slice(5,7))+1;if(mo===13){y++;mo=1}return `${y}-${String(mo).padStart(2,'0')}-01`};const fmt=n=>Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:2});
 function message(t,type='success'){const el=$('msg');el.className='notice '+(type==='error'?'error':'success');el.textContent=t;setTimeout(()=>{if(el.textContent===t)el.textContent='';},5000)}
