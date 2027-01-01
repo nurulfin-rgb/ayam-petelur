@@ -116,6 +116,12 @@ body{background:var(--bg);color:var(--ink)}
  .section{align-items:flex-start;flex-direction:row}
  #msg{font-size:12px}
 }
+
+@media(max-width:720px){
+  .nav:not(.mobile-bottom-nav){display:none!important}
+  .mobile-bottom-nav{display:flex!important}
+}
+
 </style></head>
 <body>
 <header class="top"><div class="topin"><div class="brand">🐔 MONITORING AYAM PETELUR<small>Pencatatan produksi dan pemeriksaan harian</small></div><div id="connectionStatus" class="conn"><span class="conn-dot"></span><span id="connectionText">Memeriksa koneksi...</span></div></div></header>
